@@ -149,7 +149,6 @@ See [ITIL4.md](docs/ITIL4.md) for the full coverage map with practice-by-practic
 | Document | Description |
 |----------|-------------|
 | [DESIGN.md](docs/DESIGN.md) | Complete architecture reference — all 22 sections |
-| [PROMPTS.md](docs/PROMPTS.md) | Module-by-module implementation prompts + multi-tenancy architecture |
 | [ITIL4.md](docs/ITIL4.md) | ITIL 4 practice guide with example flows and coverage map |
 | [USER_MANUAL.md](docs/USER_MANUAL.md) | Step-by-step guide: create entities, workflows, human tasks, deploy |
 | [docs/](docs/) | Full design documents and specifications |
