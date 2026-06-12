@@ -23,7 +23,7 @@ The platform covers **29 of 34 ITIL 4 practices** across 29 microservices, with 
 | Persistence | PostgreSQL 16, JdbcTemplate (dynamic), JPA (system tables), Flyway |
 | Messaging | Apache Kafka (events, outbox) |
 | Cache | Redis + Caffeine (two-level: L1 sub-ms local, L2 cluster-wide) |
-| Workflow | Temporal SDK 1.27 (durable), Custom SCXML-style (lightweight state machines) |
+| Workflow | Temporal SDK 1.27 (durable), Custom-style (lightweight state machines) |
 | Search | Elasticsearch 8.16 |
 | DSL | JavaCC (parser), MVEL (condition evaluation), ASM 9.7 |
 | Observability | OpenTelemetry, Micrometer, Prometheus, Grafana, Loki, Zipkin |
