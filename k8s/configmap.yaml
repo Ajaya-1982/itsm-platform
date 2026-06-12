@@ -1,0 +1,32 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: itsm-config
+  namespace: itsm-platform
+data:
+  # Tenant resolution
+  TENANT_RESOLUTION_MODE: "subdomain"
+  TENANT_HEADER_NAME: "X-Tenant-Id"
+  DEFAULT_TENANT_ID: "default"
+  TENANT_PROVISIONING_ENABLED: "true"
+  PLATFORM_ADMIN_ROLE: "PLATFORM_ADMIN"
+  TENANT_ADMIN_ROLE: "TENANT_ADMIN"
+  # Database
+  DB_HOST: "postgres.itsm-platform.svc.cluster.local"
+  DB_PORT: "5432"
+  # Kafka
+  KAFKA_BOOTSTRAP_SERVERS: "kafka.itsm-platform.svc.cluster.local:9092"
+  # Redis
+  REDIS_HOST: "redis.itsm-platform.svc.cluster.local"
+  # Temporal
+  TEMPORAL_HOST: "temporal.itsm-platform.svc.cluster.local"
+  TEMPORAL_PORT: "7233"
+  # Elasticsearch
+  ELASTICSEARCH_HOST: "elasticsearch.itsm-platform.svc.cluster.local"
+  ELASTICSEARCH_PORT: "9200"
+  # MinIO
+  MINIO_ENDPOINT: "http://minio.itsm-platform.svc.cluster.local:9000"
+  MINIO_BUCKET: "itsm-files"
+  # Observability
+  OTEL_EXPORTER_ENDPOINT: "http://zipkin.itsm-platform.svc.cluster.local:9411/api/v2/spans"
+  PROMETHEUS_SCRAPE: "true"

@@ -1,0 +1,23 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: tenant-provisioning
+  namespace: itsm-platform
+spec:
+  template:
+    spec:
+      restartPolicy: OnFailure
+      containers:
+      - name: provisioner
+        image: curlimages/curl:latest
+        command:
+        - /bin/sh
+        - -c
+        - |
+          echo "Waiting for services..."
+          sleep 30
+          echo "Provisioning default tenant..."
+          curl -X POST http://metadata-service:8081/api/admin/tenants/default/schema/provision
+          echo "Provisioning acme-corp..."
+          curl -X POST http://metadata-service:8081/api/admin/tenants/acme-corp/schema/provision
+          echo "Tenants provisioned"

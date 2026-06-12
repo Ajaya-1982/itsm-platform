@@ -1,0 +1,180 @@
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+  scrape_timeout: 10s
+
+scrape_configs:
+  - job_name: "itsm-gateway"
+    metrics_path: "/actuator/prometheus"
+    static_configs:
+      - targets: ["gateway-service:8080"]
+        labels:
+          service: "gateway"
+
+  - job_name: "itsm-metadata"
+    metrics_path: "/actuator/prometheus"
+    static_configs:
+      - targets: ["metadata-service:8081"]
+        labels:
+          service: "metadata"
+
+  - job_name: "itsm-record"
+    metrics_path: "/actuator/prometheus"
+    static_configs:
+      - targets: ["record-service:8082"]
+        labels:
+          service: "record"
+
+  - job_name: "itsm-workflow"
+    metrics_path: "/actuator/prometheus"
+    static_configs:
+      - targets: ["workflow-service:8083"]
+        labels:
+          service: "workflow"
+
+  - job_name: "itsm-rule-engine"
+    metrics_path: "/actuator/prometheus"
+    static_configs:
+      - targets: ["rule-engine-service:8084"]
+        labels:
+          service: "rule-engine"
+
+  - job_name: "itsm-approval"
+    metrics_path: "/actuator/prometheus"
+    static_configs:
+      - targets: ["approval-service:8085"]
+        labels:
+          service: "approval"
+
+  - job_name: "itsm-audit"
+    metrics_path: "/actuator/prometheus"
+    static_configs:
+      - targets: ["audit-service:8086"]
+        labels:
+          service: "audit"
+
+  - job_name: "itsm-notification"
+    metrics_path: "/actuator/prometheus"
+    static_configs:
+      - targets: ["notification-service:8087"]
+        labels:
+          service: "notification"
+
+  - job_name: "itsm-integration"
+    metrics_path: "/actuator/prometheus"
+    static_configs:
+      - targets: ["integration-service:8088"]
+        labels:
+          service: "integration"
+
+  - job_name: "itsm-search"
+    metrics_path: "/actuator/prometheus"
+    static_configs:
+      - targets: ["search-service:8089"]
+        labels:
+          service: "search"
+
+  - job_name: "itsm-security"
+    metrics_path: "/actuator/prometheus"
+    static_configs:
+      - targets: ["security-service:8090"]
+        labels:
+          service: "security"
+
+  - job_name: "itsm-cmdb"
+    metrics_path: "/actuator/prometheus"
+    static_configs:
+      - targets: ["cmdb-service:8091"]
+        labels:
+          service: "cmdb"
+
+  - job_name: "itsm-scheduler"
+    metrics_path: "/actuator/prometheus"
+    static_configs:
+      - targets: ["scheduler-service:8092"]
+        labels:
+          service: "scheduler"
+
+  - job_name: "itsm-ai"
+    metrics_path: "/actuator/prometheus"
+    static_configs:
+      - targets: ["ai-service:8093"]
+        labels:
+          service: "ai"
+
+  - job_name: "itsm-service-catalog"
+    metrics_path: "/actuator/prometheus"
+    static_configs:
+      - targets: ["service-catalog-service:8094"]
+        labels:
+          service: "service-catalog"
+
+  - job_name: "itsm-knowledge"
+    metrics_path: "/actuator/prometheus"
+    static_configs:
+      - targets: ["knowledge-service:8095"]
+        labels:
+          service: "knowledge"
+
+  - job_name: "itsm-risk"
+    metrics_path: "/actuator/prometheus"
+    static_configs:
+      - targets: ["risk-service:8096"]
+        labels:
+          service: "risk"
+
+  - job_name: "itsm-release"
+    metrics_path: "/actuator/prometheus"
+    static_configs:
+      - targets: ["release-service:8097"]
+        labels:
+          service: "release"
+
+  - job_name: "itsm-improvement"
+    metrics_path: "/actuator/prometheus"
+    static_configs:
+      - targets: ["improvement-service:8098"]
+        labels:
+          service: "improvement"
+
+  - job_name: "itsm-continuity"
+    metrics_path: "/actuator/prometheus"
+    static_configs:
+      - targets: ["continuity-service:8099"]
+        labels:
+          service: "continuity"
+
+  - job_name: "itsm-availability"
+    metrics_path: "/actuator/prometheus"
+    static_configs:
+      - targets: ["availability-service:8100"]
+        labels:
+          service: "availability"
+
+  - job_name: "itsm-financial"
+    metrics_path: "/actuator/prometheus"
+    static_configs:
+      - targets: ["financial-service:8101"]
+        labels:
+          service: "financial"
+
+  - job_name: "itsm-supplier"
+    metrics_path: "/actuator/prometheus"
+    static_configs:
+      - targets: ["supplier-service:8102"]
+        labels:
+          service: "supplier"
+
+  - job_name: "itsm-portfolio"
+    metrics_path: "/actuator/prometheus"
+    static_configs:
+      - targets: ["portfolio-service:8103"]
+        labels:
+          service: "portfolio"
+
+  - job_name: "itsm-governance"
+    metrics_path: "/actuator/prometheus"
+    static_configs:
+      - targets: ["governance-service:8104"]
+        labels:
+          service: "governance"

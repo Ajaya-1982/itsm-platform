@@ -1,0 +1,79 @@
+server:
+  port: 8084
+
+spring:
+  application:
+    name: rule-engine-service
+
+  datasource:
+    url: jdbc:postgresql://postgres:5432/itsm_rule
+    username: ${DB_USERNAME:itsm}
+    password: ${DB_PASSWORD:itsm}
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      maximum-pool-size: 20
+      minimum-idle: 5
+      idle-timeout: 300000
+      connection-timeout: 20000
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+      acks: all
+      retries: 3
+    consumer:
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+      group-id: rule-engine-service
+      auto-offset-reset: earliest
+      properties:
+        spring.json.trusted.packages: "com.itsm.common.event"
+    listener:
+      concurrency: 4
+
+rule-engine:
+  cache:
+    rule-definition-ttl: 3600000
+    compiled-expression-ttl: 1800000
+  max-expression-length: 10000
+  execution-timeout-ms: 5000
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus,metrics
+      base-path: /actuator
+  endpoint:
+    health:
+      show-details: when_authorized
+  metrics:
+    export:
+      prometheus:
+        enabled: true
+
+logging:
+  level:
+    com.itsm: INFO
+    org.springframework.web: INFO
+  pattern:
+    json: |
+      {
+        "timestamp": "%d{yyyy-MM-dd'T'HH:mm:ss.SSSZ}",
+        "level": "%level",
+        "thread": "%thread",
+        "logger": "%logger",
+        "message": "%msg",
+        "service": "rule-engine-service"
+      }

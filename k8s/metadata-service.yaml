@@ -1,0 +1,79 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: metadata-service
+  namespace: itsm-platform
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: metadata-service
+  template:
+    metadata:
+      labels:
+        app: metadata-service
+    spec:
+      containers:
+      - name: metadata-service
+        image: itsm/metadata-service:latest
+        ports:
+        - containerPort: 8081
+        env:
+        - name: TENANT_ID
+          valueFrom:
+            fieldRef:
+              fieldPath: metadata.namespace
+        - name: DB_USERNAME
+          valueFrom:
+            secretKeyRef:
+              name: itsm-secrets
+              key: DB_USERNAME
+        - name: DB_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: itsm-secrets
+              key: DB_PASSWORD
+        envFrom:
+        - configMapRef:
+            name: itsm-config
+        resources:
+          requests: { memory: "512Mi", cpu: "250m" }
+          limits:   { memory: "1Gi", cpu: "500m" }
+        livenessProbe:
+          httpGet: { path: /actuator/health/liveness, port: 8081 }
+          initialDelaySeconds: 30
+        readinessProbe:
+          httpGet: { path: /actuator/health/readiness, port: 8081 }
+          initialDelaySeconds: 10
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: metadata-service
+  namespace: itsm-platform
+spec:
+  selector:
+    app: metadata-service
+  ports:
+  - port: 8081
+    targetPort: 8081
+---
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: metadata-service-hpa
+  namespace: itsm-platform
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: metadata-service
+  minReplicas: 2
+  maxReplicas: 8
+  metrics:
+  - type: Resource
+    resource:
+      name: cpu
+      target:
+        type: Utilization
+        averageUtilization: 70

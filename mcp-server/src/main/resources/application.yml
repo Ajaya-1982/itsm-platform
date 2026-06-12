@@ -1,0 +1,24 @@
+server:
+  port: 8095
+
+spring:
+  application:
+    name: mcp-server
+
+mcp:
+  transport: http-sse
+  api:
+    key: ${MCP_API_KEY:itsm-mcp-key-change-me}
+  security:
+    enabled: true
+
+itsm:
+  tenant:
+    header-name: X-Tenant-Id
+    default-tenant-id: default
+
+logging:
+  level:
+    com.itsm.mcp: INFO
+  pattern:
+    console: '{"@timestamp":"%d{HH:mm:ss}","level":"%level","msg":"%msg","tenant":"%X{tenant_id}"}%n'

@@ -1,0 +1,62 @@
+server:
+  port: 8090
+
+spring:
+  application:
+    name: security-service
+
+  datasource:
+    url: jdbc:postgresql://postgres:5432/itsm_security
+    username: ${DB_USERNAME:itsm}
+    password: ${DB_PASSWORD:itsm}
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      maximum-pool-size: 20
+      minimum-idle: 5
+      idle-timeout: 300000
+      connection-timeout: 20000
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+
+jwt:
+  secret: ${JWT_SECRET:changeme-itsm-jwt-secret-key-minimum-256-bits-long}
+  access-token-expiry: 86400000
+  refresh-token-expiry: 604800000
+  issuer: itsm-platform
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus,metrics
+      base-path: /actuator
+  endpoint:
+    health:
+      show-details: when_authorized
+  metrics:
+    export:
+      prometheus:
+        enabled: true
+
+logging:
+  level:
+    com.itsm: INFO
+    org.springframework.security: INFO
+    org.springframework.web: INFO
+  pattern:
+    json: |
+      {
+        "timestamp": "%d{yyyy-MM-dd'T'HH:mm:ss.SSSZ}",
+        "level": "%level",
+        "thread": "%thread",
+        "logger": "%logger",
+        "message": "%msg",
+        "service": "security-service"
+      }

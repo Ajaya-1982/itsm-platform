@@ -1,0 +1,40 @@
+# Slack Bot Configuration for ITSM Platform MCP
+# Deploy as a Slack App with Socket Mode or HTTP endpoints
+
+slack_app:
+  name: "ITSM Assistant"
+  description: "Create incidents, approve changes, and query records from Slack"
+
+  # Slash commands
+  slash_commands:
+    - command: /incident
+      description: Create a new incident
+      mcp_tool: create_incident
+    - command: /approve
+      description: Approve a pending request
+      mcp_tool: approve_reject
+    - command: /tasks
+      description: Show your assigned tasks
+      mcp_tool: get_my_tasks
+    - command: /query
+      description: Query records from a table
+      mcp_tool: query_records
+    - command: /kb
+      description: Search knowledge base
+      mcp_tool: search_knowledge
+
+  # Interactive messages
+  interactive:
+    approval_buttons: true        # Show Approve/Reject buttons on approval notifications
+    incident_form_modal: true     # Modal form for creating incidents
+    task_actions: true            # Claim/Complete action buttons on task notifications
+
+  # Event subscriptions
+  events:
+    - message.im                   # Direct message interactions
+    - app_mention                  # @ITSM Assistant mentions in channels
+
+# MCP connection
+mcp:
+  endpoint: http://localhost:8095/mcp
+  api_key: ${MCP_API_KEY}

@@ -1,0 +1,26 @@
+{
+  "title": "Tenant Billing & Usage",
+  "uid": "itsm-tenant-billing",
+  "panels": [
+    {
+      "title": "API Calls per Tenant (24h)",
+      "targets": [{ "expr": "sum by (tenant) (increase(http_server_requests_count[24h]))" }]
+    },
+    {
+      "title": "Storage Usage per Tenant (GB)",
+      "targets": [{ "expr": "sum by (tenant) (file_storage_bytes) / 1024 / 1024 / 1024" }]
+    },
+    {
+      "title": "AI Tokens Consumed per Tenant",
+      "targets": [{ "expr": "sum by (tenant) (increase(ai_tokens_total[24h]))" }]
+    },
+    {
+      "title": "Scheduled Jobs Executed per Tenant",
+      "targets": [{ "expr": "sum by (tenant) (increase(scheduler_jobs_success[24h]))" }]
+    },
+    {
+      "title": "Active Users per Tenant",
+      "targets": [{ "expr": "sum by (tenant) (active_users)" }]
+    }
+  ]
+}

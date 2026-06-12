@@ -1,0 +1,156 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: gateway-service
+
+  cloud:
+    gateway:
+      default-filters:
+        - DedupeResponseHeader=Access-Control-Allow-Origin
+        - name: RequestRateLimiter
+          args:
+            redis-rate-limiter:
+              replenishRate: 50
+              burstCapacity: 100
+      routes:
+        - id: metadata-service
+          uri: http://metadata-service:8081
+          predicates:
+            - Path=/api/metadata/**
+        - id: record-service
+          uri: http://record-service:8082
+          predicates:
+            - Path=/api/record/**
+        - id: workflow-service
+          uri: http://workflow-service:8083
+          predicates:
+            - Path=/api/workflow/**
+        - id: rule-engine-service
+          uri: http://rule-engine-service:8084
+          predicates:
+            - Path=/api/rule-engine/**
+        - id: approval-service
+          uri: http://approval-service:8085
+          predicates:
+            - Path=/api/approval/**
+        - id: audit-service
+          uri: http://audit-service:8086
+          predicates:
+            - Path=/api/audit/**
+        - id: notification-service
+          uri: http://notification-service:8087
+          predicates:
+            - Path=/api/notification/**
+        - id: integration-service
+          uri: http://integration-service:8088
+          predicates:
+            - Path=/api/integration/**
+        - id: search-service
+          uri: http://search-service:8089
+          predicates:
+            - Path=/api/search/**
+        - id: security-service
+          uri: http://security-service:8090
+          predicates:
+            - Path=/api/auth/**
+        - id: cmdb-service
+          uri: http://cmdb-service:8091
+          predicates:
+            - Path=/api/cmdb/**
+        - id: scheduler-service
+          uri: http://scheduler-service:8092
+          predicates:
+            - Path=/api/scheduler/**
+        - id: ai-service
+          uri: http://ai-service:8093
+          predicates:
+            - Path=/api/ai/**
+        - id: service-catalog-service
+          uri: http://service-catalog-service:8094
+          predicates:
+            - Path=/api/catalog/**
+        - id: knowledge-service
+          uri: http://knowledge-service:8095
+          predicates:
+            - Path=/api/knowledge/**
+        - id: risk-service
+          uri: http://risk-service:8096
+          predicates:
+            - Path=/api/risk/**
+        - id: release-service
+          uri: http://release-service:8097
+          predicates:
+            - Path=/api/release/**
+        - id: improvement-service
+          uri: http://improvement-service:8098
+          predicates:
+            - Path=/api/improvement/**
+        - id: continuity-service
+          uri: http://continuity-service:8099
+          predicates:
+            - Path=/api/continuity/**
+        - id: availability-service
+          uri: http://availability-service:8100
+          predicates:
+            - Path=/api/availability/**
+        - id: financial-service
+          uri: http://financial-service:8101
+          predicates:
+            - Path=/api/financial/**
+        - id: supplier-service
+          uri: http://supplier-service:8102
+          predicates:
+            - Path=/api/supplier/**
+        - id: portfolio-service
+          uri: http://portfolio-service:8103
+          predicates:
+            - Path=/api/portfolio/**
+        - id: governance-service
+          uri: http://governance-service:8104
+          predicates:
+            - Path=/api/governance/**
+
+  data:
+    redis:
+      host: ${REDIS_HOST:redis}
+      port: 6379
+      timeout: 2000ms
+
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+      acks: all
+      retries: 3
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus,metrics
+      base-path: /actuator
+  endpoint:
+    health:
+      show-details: when_authorized
+  metrics:
+    export:
+      prometheus:
+        enabled: true
+
+logging:
+  level:
+    com.itsm: INFO
+    org.springframework.cloud.gateway: INFO
+  pattern:
+    json: |
+      {
+        "timestamp": "%d{yyyy-MM-dd'T'HH:mm:ss.SSSZ}",
+        "level": "%level",
+        "thread": "%thread",
+        "logger": "%logger",
+        "message": "%msg",
+        "service": "gateway-service"
+      }

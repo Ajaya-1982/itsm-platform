@@ -1,0 +1,82 @@
+server:
+  port: 8093
+
+spring:
+  application:
+    name: ai-service
+
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+      acks: all
+      retries: 3
+    consumer:
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+      group-id: ai-service
+      auto-offset-reset: earliest
+      properties:
+        spring.json.trusted.packages: "com.itsm.common.event"
+    listener:
+      concurrency: 2
+
+ai:
+  providers:
+    deepseek:
+      enabled: ${AI_DEEPSEEK_ENABLED:true}
+      api-key: ${AI_DEEPSEEK_API_KEY:}
+      base-url: ${AI_DEEPSEEK_BASE_URL:https://api.deepseek.com/v1}
+      model: deepseek-chat
+      max-tokens: 4096
+      temperature: 0.7
+    ollama:
+      enabled: ${AI_OLLAMA_ENABLED:false}
+      base-url: ${AI_OLLAMA_BASE_URL:http://ollama:11434}
+      model: ${AI_OLLAMA_MODEL:llama3}
+      max-tokens: 4096
+      temperature: 0.7
+    vllm:
+      enabled: ${AI_VLLM_ENABLED:false}
+      base-url: ${AI_VLLM_BASE_URL:http://vllm:8000/v1}
+      model: ${AI_VLLM_MODEL:}
+      max-tokens: 4096
+      temperature: 0.7
+  defaults:
+    provider: ${AI_DEFAULT_PROVIDER:deepseek}
+    request-timeout-ms: 60000
+    max-retries: 3
+    retry-backoff-ms: 2000
+  cache:
+    response-ttl: 3600000
+    max-cache-size: 1000
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus,metrics
+      base-path: /actuator
+  endpoint:
+    health:
+      show-details: when_authorized
+  metrics:
+    export:
+      prometheus:
+        enabled: true
+
+logging:
+  level:
+    com.itsm: INFO
+    org.springframework.web: INFO
+  pattern:
+    json: |
+      {
+        "timestamp": "%d{yyyy-MM-dd'T'HH:mm:ss.SSSZ}",
+        "level": "%level",
+        "thread": "%thread",
+        "logger": "%logger",
+        "message": "%msg",
+        "service": "ai-service"
+      }

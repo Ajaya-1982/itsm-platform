@@ -1,0 +1,20 @@
+{
+  "schema_version": "v1",
+  "name_for_human": "ITSM Platform",
+  "name_for_model": "itsm_platform",
+  "description_for_human": "Enterprise IT Service Management — create incidents, approve changes, manage workflows, and search knowledge.",
+  "description_for_model": "Use the ITSM Platform to manage IT services. You can: create incidents when users report issues, create change requests for planned changes, approve or reject pending approvals, check workflow status, query records from any table, search the knowledge base, manage tasks, and transition workflows.",
+  "auth": {
+    "type": "service_http",
+    "authorization_type": "bearer",
+    "verification_tokens": {
+      "openai": "itsm-mcp-key-change-me"
+    }
+  },
+  "api": {
+    "type": "openapi",
+    "url": "https://itsm-platform.com/mcp/.well-known/tools.json"
+  },
+  "contact_email": "admin@itsm-platform.com",
+  "legal_info_url": "https://itsm-platform.com/legal"
+}

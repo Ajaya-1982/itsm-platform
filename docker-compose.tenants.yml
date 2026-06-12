@@ -1,0 +1,57 @@
+version: "3.9"
+# Multi-tenant test setup — 3 pre-configured tenants sharing infrastructure
+
+services:
+  # ── Tenant provisioner (runs once) ──
+  tenant-provisioner:
+    image: curlimages/curl:latest
+    depends_on:
+      metadata-service:
+        condition: service_healthy
+      security-service:
+        condition: service_healthy
+    command: |
+      /bin/sh -c "
+        echo 'Provisioning tenants...'
+        curl -X POST http://metadata-service:8081/api/admin/tenants/acme-corp/schema/provision
+        curl -X POST http://metadata-service:8081/api/admin/tenants/globex-inc/schema/provision
+        curl -X POST http://metadata-service:8081/api/admin/tenants/contoso-ltd/schema/provision
+        echo 'Tenants provisioned'
+      "
+
+  # ── Tenant-specific MinIO buckets ──
+  minio-create-buckets:
+    image: minio/mc:latest
+    depends_on:
+      minio:
+        condition: service_healthy
+    entrypoint: |
+      /bin/sh -c "
+        mc alias set local http://minio:9000 minioadmin minioadmin
+        mc mb local/acme-corp-files --ignore-existing
+        mc mb local/globex-inc-files --ignore-existing
+        mc mb local/contoso-ltd-files --ignore-existing
+        echo 'MinIO buckets created'
+      "
+
+  # ── Infrastructure (same as main compose) ──
+  minio:
+    image: minio/minio:latest
+    ports: ["9000:9000", "9001:9001"]
+    environment:
+      MINIO_ROOT_USER: minioadmin
+      MINIO_ROOT_PASSWORD: minioadmin
+    command: server /data --console-address ":9001"
+    volumes: ["minio_data:/data"]
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9000/minio/health/live"]
+      interval: 10s
+
+volumes:
+  minio_data:
+
+# Network shared with main compose
+networks:
+  default:
+    name: itsm-network
+    external: true

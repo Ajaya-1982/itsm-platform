@@ -1,0 +1,27 @@
+{
+  "title": "SLA Compliance",
+  "uid": "itsm-sla-compliance",
+  "templating": {
+    "list": [
+      { "name": "tenant", "type": "query", "datasource": "Prometheus", "query": "label_values(tenant)" }
+    ]
+  },
+  "panels": [
+    {
+      "title": "SLA Compliance Rate (%)",
+      "targets": [{ "expr": "sum(sla_fulfilled{tenant=\"$tenant\"}) / (sum(sla_fulfilled{tenant=\"$tenant\"}) + sum(sla_breached{tenant=\"$tenant\"})) * 100" }]
+    },
+    {
+      "title": "SLA Breaches (Last 30 Days)",
+      "targets": [{ "expr": "sum by (sla_name) (increase(sla_breached{tenant=\"$tenant\"}[30d]))" }]
+    },
+    {
+      "title": "Average Resolution Time by Priority",
+      "targets": [{ "expr": "avg by (priority) (sla_resolution_seconds{tenant=\"$tenant\"})" }]
+    },
+    {
+      "title": "Warning → Breach Rate",
+      "targets": [{ "expr": "rate(sla_breached{tenant=\"$tenant\"}[1h]) / rate(sla_warning{tenant=\"$tenant\"}[1h])" }]
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+# ── Java / Maven ───────────────────────────────────────────────
+*.class
+*.jar
+*.war
+*.nar
+*.ear
+*.zip
+*.tar.gz
+*.rar
+target/
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+pom.xml.next
+dependency-reduced-pom.xml
+build/
+!**/src/main/**/target/
+!**/src/test/**/target/
+
+# ── IDE ────────────────────────────────────────────────────────
+.idea/
+*.iml
+*.iws
+*.ipr
+.vscode/
+.settings/
+.project
+.classpath
+*.prefs
+.factorypath
+.metadata/
+nb-configuration.xml
+*.swp
+*.swo
+*~
+
+# ── OS ──────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+
+# ── Spring Boot ────────────────────────────────────────────────
+*.pid
+server.pid
+spring-boot-devtools.yml
+!application-dev.yml
+!application-local.yml
+
+# ── Node / Frontend (if any) ───────────────────────────────────
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.yarn/
+dist/
+.vite/
+
+# ── Docker ─────────────────────────────────────────────────────
+.docker/
+docker-compose.override.yml
+
+# ── Kubernetes ─────────────────────────────────────────────────
+*.kubeconfig
+kubeconfig.yaml
+
+# ── Temporal ───────────────────────────────────────────────────
+.temporal/
+
+# ── MinIO / File Storage ──────────────────────────────────────
+data/files/
+data/minio/
+minio_data/
+
+# ── Observability ──────────────────────────────────────────────
+loki_data/
+prometheus_data/
+grafana_data/
+es_data/
+zipkin_data/
+
+# ── Environment / Secrets ─────────────────────────────────────
+.env
+.env.local
+.env.*.local
+*.env
+secrets/
+credentials.yml
+*.pem
+*.key
+
+# ── Generic ────────────────────────────────────────────────────
+*.bak
+*.orig
+*.tmp
+*.temp
+hs_err_pid*
+replay_pid*
+
+# ── Jib / Docker build ────────────────────────────────────────
+jib-image.tar

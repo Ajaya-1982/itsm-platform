@@ -1,0 +1,38 @@
+{
+  "title": "Tenant Overview",
+  "uid": "itsm-tenant-overview",
+  "templating": {
+    "list": [
+      {
+        "name": "tenant",
+        "type": "query",
+        "datasource": "Prometheus",
+        "query": "label_values(tenant)",
+        "multi": false,
+        "includeAll": false
+      }
+    ]
+  },
+  "panels": [
+    {
+      "title": "Requests per Second",
+      "targets": [{ "expr": "rate(http_server_requests_count{tenant=\"$tenant\"}[5m])" }]
+    },
+    {
+      "title": "Error Rate",
+      "targets": [{ "expr": "rate(http_server_requests_count{tenant=\"$tenant\",status=~\"5..\"}[5m]) / rate(http_server_requests_count{tenant=\"$tenant\"}[5m])" }]
+    },
+    {
+      "title": "P99 Latency",
+      "targets": [{ "expr": "histogram_quantile(0.99, rate(http_server_requests_seconds_bucket{tenant=\"$tenant\"}[5m]))" }]
+    },
+    {
+      "title": "Active Users",
+      "targets": [{ "expr": "sum(active_sessions{tenant=\"$tenant\"})" }]
+    },
+    {
+      "title": "Storage Usage (GB)",
+      "targets": [{ "expr": "file_storage_bytes{tenant=\"$tenant\"} / 1024 / 1024 / 1024" }]
+    }
+  ]
+}

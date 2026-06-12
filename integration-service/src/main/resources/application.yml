@@ -1,0 +1,82 @@
+server:
+  port: 8088
+
+spring:
+  application:
+    name: integration-service
+
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+      acks: all
+      retries: 3
+    consumer:
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+      group-id: integration-service
+      auto-offset-reset: earliest
+      properties:
+        spring.json.trusted.packages: "com.itsm.common.event"
+    listener:
+      concurrency: 4
+
+camel:
+  springboot:
+    name: IntegrationService
+    main-run-controller: true
+    tracing: false
+    message-history: false
+  component:
+    kafka:
+      brokers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    http:
+      connection-timeout: 30000
+      socket-timeout: 30000
+    servlet:
+      mapping:
+        context-path: /api/integration/*
+  rest:
+    component: servlet
+    port: 8088
+    context-path: /api/integration
+
+integration:
+  routes:
+    thread-pool-size: 10
+  retry:
+    max-attempts: 3
+    backoff-multiplier: 2
+    initial-delay-ms: 1000
+    max-delay-ms: 30000
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus,metrics
+      base-path: /actuator
+  endpoint:
+    health:
+      show-details: when_authorized
+  metrics:
+    export:
+      prometheus:
+        enabled: true
+
+logging:
+  level:
+    com.itsm: INFO
+    org.apache.camel: INFO
+    org.springframework.web: INFO
+  pattern:
+    json: |
+      {
+        "timestamp": "%d{yyyy-MM-dd'T'HH:mm:ss.SSSZ}",
+        "level": "%level",
+        "thread": "%thread",
+        "logger": "%logger",
+        "message": "%msg",
+        "service": "integration-service"
+      }

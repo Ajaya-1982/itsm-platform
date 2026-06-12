@@ -1,0 +1,69 @@
+server:
+  port: 8085
+
+spring:
+  application:
+    name: approval-service
+
+  datasource:
+    url: jdbc:postgresql://postgres:5432/itsm_approval
+    username: ${DB_USERNAME:itsm}
+    password: ${DB_PASSWORD:itsm}
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      maximum-pool-size: 20
+      minimum-idle: 5
+      idle-timeout: 300000
+      connection-timeout: 20000
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+
+temporal:
+  host: ${TEMPORAL_HOST:temporal}
+  port: 7233
+  namespace: ${TEMPORAL_NAMESPACE:itsm}
+  workers:
+    max-concurrent-activity-execution-size: 50
+    max-concurrent-workflow-task-execution-size: 25
+
+approval:
+  default-escalation-hours: 48
+  max-approval-levels: 5
+  auto-reject-after-hours: 168
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus,metrics
+      base-path: /actuator
+  endpoint:
+    health:
+      show-details: when_authorized
+  metrics:
+    export:
+      prometheus:
+        enabled: true
+
+logging:
+  level:
+    com.itsm: INFO
+    io.temporal: INFO
+    org.springframework.web: INFO
+  pattern:
+    json: |
+      {
+        "timestamp": "%d{yyyy-MM-dd'T'HH:mm:ss.SSSZ}",
+        "level": "%level",
+        "thread": "%thread",
+        "logger": "%logger",
+        "message": "%msg",
+        "service": "approval-service"
+      }
