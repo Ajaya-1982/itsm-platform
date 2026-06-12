@@ -1169,7 +1169,7 @@ from the header before delegating to platform services.
 | **DSL** | Domain-Specific Language; Java-like syntax for defining tables, workflows, rules |
 | **AST** | Abstract Syntax Tree; the parsed representation of DSL source |
 | **Outbox** | Pattern: write events to DB table in same transaction as data; async publisher reads from outbox |
-| **SCXML** | State Chart XML; the conceptual model for the workflow state machine engine |
+| **StateMachine** | State Chart ; the conceptual model for the workflow state machine engine |
 | **CAB** | Change Advisory Board; the approval body for change requests |
 | **CI** | Configuration Item; any component in the CMDB |
 | **CSI** | Continual Service Improvement; ITIL 4 practice for systematic improvement |
