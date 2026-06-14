@@ -1,5 +1,3 @@
-version: "3.9"
-
 services:
   # ============================================================================
   # Infrastructure Services
@@ -170,13 +168,38 @@ services:
       - itsm-network
     restart: unless-stopped
 
+  minio:
+    image: minio/minio:latest
+    container_name: itsm-minio
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    environment:
+      MINIO_ROOT_USER: minioadmin
+      MINIO_ROOT_PASSWORD: minioadmin
+    command: server /data --console-address ":9001"
+    volumes:
+      - itsm-minio-data:/data
+    networks:
+      - itsm-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9000/minio/health/live"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
   # ============================================================================
   # ITSM Application Services
   # ============================================================================
 
   gateway-service:
     container_name: itsm-gateway
-    build: ./gateway-service
+    build:
+      context: ./gateway-service
+      dockerfile: ../Dockerfile
+      args:
+        SERVICE_NAME: gateway-service
     ports:
       - "8080:8080"
     environment:
@@ -253,6 +276,10 @@ services:
         condition: service_healthy
       governance-service:
         condition: service_healthy
+      file-repository-service:
+        condition: service_healthy
+      mcp-server:
+        condition: service_healthy
     networks:
       - itsm-network
     restart: unless-stopped
@@ -264,7 +291,11 @@ services:
 
   metadata-service:
     container_name: itsm-metadata
-    build: ./metadata-service
+    build:
+      context: ./metadata-service
+      dockerfile: ../Dockerfile
+      args:
+        SERVICE_NAME: metadata-service
     ports:
       - "8081:8081"
     environment:
@@ -293,7 +324,11 @@ services:
 
   record-service:
     container_name: itsm-record
-    build: ./record-service
+    build:
+      context: ./record-service
+      dockerfile: ../Dockerfile
+      args:
+        SERVICE_NAME: record-service
     ports:
       - "8082:8082"
     environment:
@@ -324,7 +359,11 @@ services:
 
   workflow-service:
     container_name: itsm-workflow
-    build: ./workflow-service
+    build:
+      context: ./workflow-service
+      dockerfile: ../Dockerfile
+      args:
+        SERVICE_NAME: workflow-service
     ports:
       - "8083:8083"
     environment:
@@ -356,7 +395,11 @@ services:
 
   rule-engine-service:
     container_name: itsm-rule-engine
-    build: ./rule-engine-service
+    build:
+      context: ./rule-engine-service
+      dockerfile: ../Dockerfile
+      args:
+        SERVICE_NAME: rule-engine-service
     ports:
       - "8084:8084"
     environment:
@@ -385,7 +428,11 @@ services:
 
   approval-service:
     container_name: itsm-approval
-    build: ./approval-service
+    build:
+      context: ./approval-service
+      dockerfile: ../Dockerfile
+      args:
+        SERVICE_NAME: approval-service
     ports:
       - "8085:8085"
     environment:
@@ -414,7 +461,11 @@ services:
 
   audit-service:
     container_name: itsm-audit
-    build: ./audit-service
+    build:
+      context: ./audit-service
+      dockerfile: ../Dockerfile
+      args:
+        SERVICE_NAME: audit-service
     ports:
       - "8086:8086"
     environment:
@@ -442,7 +493,11 @@ services:
 
   notification-service:
     container_name: itsm-notification
-    build: ./notification-service
+    build:
+      context: ./notification-service
+      dockerfile: ../Dockerfile
+      args:
+        SERVICE_NAME: notification-service
     ports:
       - "8087:8087"
     environment:
@@ -467,7 +522,11 @@ services:
 
   integration-service:
     container_name: itsm-integration
-    build: ./integration-service
+    build:
+      context: ./integration-service
+      dockerfile: ../Dockerfile
+      args:
+        SERVICE_NAME: integration-service
     ports:
       - "8088:8088"
     environment:
@@ -488,7 +547,11 @@ services:
 
   search-service:
     container_name: itsm-search
-    build: ./search-service
+    build:
+      context: ./search-service
+      dockerfile: ../Dockerfile
+      args:
+        SERVICE_NAME: search-service
     ports:
       - "8089:8089"
     environment:
@@ -513,7 +576,11 @@ services:
 
   security-service:
     container_name: itsm-security
-    build: ./security-service
+    build:
+      context: ./security-service
+      dockerfile: ../Dockerfile
+      args:
+        SERVICE_NAME: security-service
     ports:
       - "8090:8090"
     environment:
@@ -542,7 +609,11 @@ services:
 
   cmdb-service:
     container_name: itsm-cmdb
-    build: ./cmdb-service
+    build:
+      context: ./cmdb-service
+      dockerfile: ../Dockerfile
+      args:
+        SERVICE_NAME: cmdb-service
     ports:
       - "8091:8091"
     environment:
@@ -570,7 +641,11 @@ services:
 
   scheduler-service:
     container_name: itsm-scheduler
-    build: ./scheduler-service
+    build:
+      context: ./scheduler-service
+      dockerfile: ../Dockerfile
+      args:
+        SERVICE_NAME: scheduler-service
     ports:
       - "8092:8092"
     environment:
@@ -603,7 +678,11 @@ services:
 
   ai-service:
     container_name: itsm-ai
-    build: ./ai-service
+    build:
+      context: ./ai-service
+      dockerfile: ../Dockerfile
+      args:
+        SERVICE_NAME: ai-service
     ports:
       - "8093:8093"
     environment:
@@ -625,7 +704,11 @@ services:
 
   service-catalog-service:
     container_name: itsm-service-catalog
-    build: ./service-catalog-service
+    build:
+      context: ./service-catalog-service
+      dockerfile: ../Dockerfile
+      args:
+        SERVICE_NAME: service-catalog-service
     ports:
       - "8094:8094"
     environment:
@@ -650,7 +733,11 @@ services:
 
   knowledge-service:
     container_name: itsm-knowledge
-    build: ./knowledge-service
+    build:
+      context: ./knowledge-service
+      dockerfile: ../Dockerfile
+      args:
+        SERVICE_NAME: knowledge-service
     ports:
       - "8095:8095"
     environment:
@@ -678,7 +765,11 @@ services:
 
   risk-service:
     container_name: itsm-risk
-    build: ./risk-service
+    build:
+      context: ./risk-service
+      dockerfile: ../Dockerfile
+      args:
+        SERVICE_NAME: risk-service
     ports:
       - "8096:8096"
     environment:
@@ -703,7 +794,11 @@ services:
 
   release-service:
     container_name: itsm-release
-    build: ./release-service
+    build:
+      context: ./release-service
+      dockerfile: ../Dockerfile
+      args:
+        SERVICE_NAME: release-service
     ports:
       - "8097:8097"
     environment:
@@ -728,7 +823,11 @@ services:
 
   improvement-service:
     container_name: itsm-improvement
-    build: ./improvement-service
+    build:
+      context: ./improvement-service
+      dockerfile: ../Dockerfile
+      args:
+        SERVICE_NAME: improvement-service
     ports:
       - "8098:8098"
     environment:
@@ -753,7 +852,11 @@ services:
 
   continuity-service:
     container_name: itsm-continuity
-    build: ./continuity-service
+    build:
+      context: ./continuity-service
+      dockerfile: ../Dockerfile
+      args:
+        SERVICE_NAME: continuity-service
     ports:
       - "8099:8099"
     environment:
@@ -778,7 +881,11 @@ services:
 
   availability-service:
     container_name: itsm-availability
-    build: ./availability-service
+    build:
+      context: ./availability-service
+      dockerfile: ../Dockerfile
+      args:
+        SERVICE_NAME: availability-service
     ports:
       - "8100:8100"
     environment:
@@ -803,7 +910,11 @@ services:
 
   financial-service:
     container_name: itsm-financial
-    build: ./financial-service
+    build:
+      context: ./financial-service
+      dockerfile: ../Dockerfile
+      args:
+        SERVICE_NAME: financial-service
     ports:
       - "8101:8101"
     environment:
@@ -828,7 +939,11 @@ services:
 
   supplier-service:
     container_name: itsm-supplier
-    build: ./supplier-service
+    build:
+      context: ./supplier-service
+      dockerfile: ../Dockerfile
+      args:
+        SERVICE_NAME: supplier-service
     ports:
       - "8102:8102"
     environment:
@@ -853,7 +968,11 @@ services:
 
   portfolio-service:
     container_name: itsm-portfolio
-    build: ./portfolio-service
+    build:
+      context: ./portfolio-service
+      dockerfile: ../Dockerfile
+      args:
+        SERVICE_NAME: portfolio-service
     ports:
       - "8103:8103"
     environment:
@@ -878,7 +997,11 @@ services:
 
   governance-service:
     container_name: itsm-governance
-    build: ./governance-service
+    build:
+      context: ./governance-service
+      dockerfile: ../Dockerfile
+      args:
+        SERVICE_NAME: governance-service
     ports:
       - "8104:8104"
     environment:
@@ -901,6 +1024,73 @@ services:
       timeout: 5s
       retries: 5
 
+  file-repository-service:
+    container_name: itsm-file-repository
+    build:
+      context: ./file-repository-service
+      dockerfile: ../Dockerfile
+      args:
+        SERVICE_NAME: file-repository-service
+    ports:
+      - "8105:8105"
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+      DB_HOST: postgres
+      DB_PORT: "5432"
+      DB_NAME: itsm
+      DB_USER: itsm
+      DB_PASSWORD: itsm-secret
+      MINIO_ENDPOINT: http://minio:9000
+      MINIO_ACCESS_KEY: minioadmin
+      MINIO_SECRET_KEY: minioadmin
+      ZIPKIN_BASE_URL: http://zipkin:9411
+    depends_on:
+      postgres:
+        condition: service_healthy
+      minio:
+        condition: service_healthy
+    networks:
+      - itsm-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:8105/actuator/health || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+
+  mcp-server:
+    container_name: itsm-mcp
+    build:
+      context: ./mcp-server
+      dockerfile: ../Dockerfile
+      args:
+        SERVICE_NAME: mcp-server
+    ports:
+      - "8106:8106"
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+      DB_HOST: postgres
+      DB_PORT: "5432"
+      DB_NAME: itsm
+      DB_USER: itsm
+      DB_PASSWORD: itsm-secret
+      REDIS_HOST: redis
+      REDIS_PORT: "6379"
+      ZIPKIN_BASE_URL: http://zipkin:9411
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - itsm-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:8106/actuator/health || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+
 # ============================================================================
 # Volumes & Networks
 # ============================================================================
@@ -908,6 +1098,7 @@ services:
 volumes:
   itsm-postgres-data:
   itsm-redis-data:
+  itsm-minio-data:
 
 networks:
   itsm-network:

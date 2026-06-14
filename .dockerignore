@@ -1,0 +1,72 @@
+# ============================================================================
+# Docker build ignore — speeds up docker build context transfer
+# ============================================================================
+
+# Maven / Java
+target/*-sources.jar
+target/*-javadoc.jar
+target/*-tests.jar
+target/*.original
+target/classes/
+target/generated-sources/
+target/generated-test-sources/
+target/maven-archiver/
+target/maven-status/
+target/test-classes/
+target/surefire-reports/
+target/failsafe-reports/
+target/jacoco.exec
+target/*.exec
+target/site/
+*.class
+
+# IDE
+.idea/
+.vscode/
+*.iml
+*.iws
+*.ipr
+.settings/
+.project
+.classpath
+*.prefs
+.factorypath
+
+# Git
+.git/
+.gitignore
+.gitattributes
+
+# OS
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# Logs
+*.log
+logs/
+
+# Docker (avoid recursive context)
+Dockerfile
+.dockerignore
+docker-compose*.yml
+
+# Scripts (not needed in image)
+dev-start.sh
+dev-stop.sh
+
+# Node/Frontend
+node_modules/
+dist/
+
+# Temporary
+*.tmp
+*.temp
+*.bak
+*.orig
+
+# MinIO data
+minio_data/
+data/
